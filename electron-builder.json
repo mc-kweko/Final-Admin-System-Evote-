@@ -1,0 +1,71 @@
+{
+  "appId": "com.convergence.evotedesktop",
+  "productName": "Convergence Admin System",
+  "directories": {
+    "output": "release",
+    "buildResources": "public"
+  },
+  "files": [
+    ".next/**/*",
+    "public/**/*",
+    "desktop/main.cjs",
+    ".env",
+    ".env.local",
+    "node_modules/**/*",
+    "package.json"
+  ],
+  "win": {
+    "target": [
+      {
+        "target": "nsis",
+        "arch": ["x64"]
+      },
+      {
+        "target": "portable",
+        "arch": ["x64"]
+      }
+    ],
+    "certificateFile": null,
+    "certificatePassword": null,
+    "signingHashAlgorithms": ["sha256"],
+    "sign": null
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "Convergence Admin System"
+  },
+  "mac": {
+    "target": [
+      "dmg",
+      "zip"
+    ],
+    "category": "public.app-category.business",
+    "icon": "./public/Convergence Logo-distro.png"
+  },
+  "dmg": {
+    "contents": [
+      {
+        "x": 110,
+        "y": 150
+      },
+      {
+        "x": 240,
+        "y": 150,
+        "type": "link",
+        "path": "/Applications"
+      }
+    ]
+  },
+  "linux": {
+    "target": [
+      "AppImage",
+      "deb"
+    ],
+    "category": "Business",
+    "icon": "./public/Convergence Logo-distro.png"
+  }
+}
+
